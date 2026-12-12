@@ -164,3 +164,29 @@ OpenAI Codex
 I verified the test container was removed. The suite still covers only successful registration.
 
 **Do you approve the duplicate-email Red?** I’ll write and run a test expecting `409 EMAIL_TAKEN` and exactly one stored account, then stop before changing the implementation.
+
+User
+Implement all required event CRUD, event search and add-seats endpoints using TDD. Enforce unique event codes, role authorization, input validation and consistent API errors. Preserve booking history and document the chosen event deletion policy.
+
+OpenAI Codex
+I’ll switch to the event endpoints and keep the review gates in place. I’ll check the current API and deletion policy, then write and run the first event Red. I’ll leave the duplicate-email cycle paused.
+
+OpenAI Codex
+The registration test passed, and the API still lacks JWT verification. All six requested event routes require authentication, so the first Red will check one rule across all six. A request without a bearer token must return `401 UNAUTHENTICATED` in the documented JSON format.
+
+OpenAI Codex
+I documented the soft-delete policy in `docs/data-model.md`. It reserves the event code, keeps existing bookings visible and allows owners to cancel before the start. The new access test typechecks, and the full suite is running now.
+
+OpenAI Codex
+**Event API Red confirmed.** I stopped at your review gate before changing production code.
+
+Commit `01735df` adds `apps/api/test/event-access.test.ts`. Without a bearer token, all six routes returned `404` instead of the expected `401 UNAUTHENTICATED`. The JSON error assertions haven’t run yet.
+
+- `npm test` exited 1. Six event cases failed and registration passed.
+- `npm run typecheck` exited 0.
+
+I documented **soft deletion** in `docs/data-model.md` and `docs/api-contract.md` in commit `66e591d`. The policy hides deleted events from listings and search, blocks new sales, reserves the event code and preserves booking history. Owners may still cancel before the start.
+
+The event handlers, JWT verification, admin checks, validation and database rules remain pending.
+
+**Do you approve Green for missing credentials?** I’ll add the shared `401` response for all six routes, rerun the suite and stop before Refactor.
