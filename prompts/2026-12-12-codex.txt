@@ -190,3 +190,36 @@ I documented **soft deletion** in `docs/data-model.md` and `docs/api-contract.md
 The event handlers, JWT verification, admin checks, validation and database rules remain pending.
 
 **Do you approve Green for missing credentials?** I’ll add the shared `401` response for all six routes, rerun the suite and stop before Refactor.
+
+User
+Implement the ticket booking and cancellation services using TDD. Use PostgreSQL transactions and atomic updates to prevent overselling and duplicate cancellation. Add real database integration tests for concurrent bookings, rollback, price snapshots and cancellation.
+
+OpenAI Codex
+I’ll switch to booking and cancellation, leaving the event API at Red. I’ll start with two buyers competing for the last seat in PostgreSQL and stop after the first Red for review.
+
+OpenAI Codex
+The repository has a user migration, but no event or booking tables, booking route, or login flow. I’ll use the disposable PostgreSQL container for the test data and send two signed requests through Express. I’ll report separately whether the requests actually reach the database lock.
+
+OpenAI Codex
+I verified the test harness with three real PostgreSQL connections. One held the event row, and PostgreSQL reported both other sessions waiting on it. That confirms the harness can detect contention. The booking test still needs to show whether the application reaches that lock.
+
+OpenAI Codex
+Both booking requests returned `404`. Neither reached the lock, and PostgreSQL still held one available seat and zero bookings. The new test is Red because the route is missing. It hasn’t demonstrated overselling prevention yet. The six previous event-access failures also remain.
+
+OpenAI Codex
+**Last-seat booking Red confirmed.** I stopped at the review gate before implementing the services.
+
+Commit `88e3263` adds a real PostgreSQL integration test for two buyers competing for one seat. It uses test-only event and booking tables until production migrations exist.
+
+| Observation | Expected | Actual |
+|---|---|---|
+| HTTP responses | `201` and `409` | `404` and `404` |
+| Writers waiting on the event lock | 2 | 0 |
+| Available seats | 0 | 1 |
+| Bookings | 1 | 0 |
+
+The booking route is missing, so neither request reached PostgreSQL. I separately verified that the lock observer detects two competing database sessions.
+
+`npm test -- test/booking-concurrency.test.ts` exited 1. The full suite had 7 failures, including the 6 previous event-access failures, and 1 pass. TypeScript passed. Rollback, price snapshots and cancellation tests remain pending.
+
+**Do you approve the last-seat Green?** I’ll replace the fixture tables with Prisma migrations, implement the authenticated booking transaction with an atomic seat update, rerun the tests and stop before Refactor.
