@@ -4,6 +4,7 @@
   "workspaces": ["apps/*"],
   "engines": { "node": ">=24 <25" },
   "overrides": {
+    "@prisma/config": { "effect": "3.22.6" },
     "archiver-utils": { "glob": "^14.0.6" }
   },
   "scripts": {

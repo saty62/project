@@ -1,4 +1,7 @@
+import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import {
   PostgreSqlContainer,
   type StartedPostgreSqlContainer,
@@ -8,6 +11,7 @@ import { Client } from 'pg';
 import request from 'supertest';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import { createApp } from '../src/app.js';
+import { disconnectDatabase } from '../src/shared/database.js';
 
 let postgres: StartedPostgreSqlContainer;
 let db: Client;
@@ -20,6 +24,8 @@ beforeAll(async () => {
 
   const connectionString = postgres.getConnectionUri();
   vi.stubEnv('DATABASE_URL', connectionString);
+  const prismaCli = fileURLToPath(import.meta.resolve('prisma/build/index.js'));
+  await promisify(execFile)(process.execPath, [prismaCli, 'migrate', 'deploy']);
   db = new Client({ connectionString });
   await db.connect();
 }, 180_000);
@@ -27,7 +33,7 @@ beforeAll(async () => {
 afterAll(async () => {
   vi.unstubAllEnvs();
   try {
-    await db?.end();
+    await Promise.all([disconnectDatabase(), db?.end()]);
   } finally {
     await postgres?.stop();
   }
