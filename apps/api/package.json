@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "db:generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
     "pretest": "prisma generate",
     "test": "vitest run",
     "pretypecheck": "prisma generate",

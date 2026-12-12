@@ -1,14 +1,33 @@
 {
   "name": "eventverse",
   "private": true,
-  "workspaces": ["apps/*"],
-  "engines": { "node": ">=24 <25" },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
   "overrides": {
-    "@prisma/config": { "effect": "3.22.6" },
-    "archiver-utils": { "glob": "^14.0.6" }
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "archiver-utils": {
+      "glob": "^14.0.6"
+    }
   },
   "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "eslint . --max-warnings=0",
     "test": "npm test --workspace @eventverse/api --",
+    "test:web": "npm test --workspace @eventverse/web --",
+    "test:all": "npm test --workspaces",
     "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "typescript-eslint": "^8.75.0"
   }
 }

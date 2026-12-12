@@ -32,6 +32,8 @@ export const it = test.extend('db', { scope: 'file' }, async ({}, { onCleanup })
 // Keep container startup and migrations outside the timeout for each HTTP test.
 it.beforeAll(async ({ db }) => {
   const prismaCli = fileURLToPath(import.meta.resolve('prisma/build/index.js'));
-  await promisify(execFile)(process.execPath, [prismaCli, 'migrate', 'deploy']);
+  await promisify(execFile)(process.execPath, [prismaCli, 'migrate', 'deploy'], {
+    cwd: new URL('../../', import.meta.url),
+  });
   await db.connect();
 }, 180_000);
