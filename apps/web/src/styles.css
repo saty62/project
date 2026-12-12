@@ -1,1 +1,146 @@
 @import "tailwindcss";
+
+:root {
+  font-family: "Manrope Variable", sans-serif;
+  color-scheme: light dark;
+  --paper: light-dark(#faf9f5, #171615);
+  --ink: light-dark(#1b1917, #fffaf5);
+  --muted: light-dark(#605d59, #c4bfba);
+  --edge: light-dark(#ccc9c2, #67625d);
+  --ring: light-dark(#be310c, #ff906e);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.registration {
+  display: grid;
+  grid-template-columns: 49% 1fr;
+  min-height: 100svh;
+  padding: clamp(16px, 2vw, 36px);
+}
+
+.ticket {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #28100c;
+  color: white;
+  --stub: clamp(76px, 11svh, 106px);
+  --inset: 8%;
+}
+
+.ticket img { object-position: 50% 30%; }
+
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 43%, #1205008c 73%, #120500b8);
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--stub) + 7%);
+  left: var(--inset);
+  font-size: min(6.3vw, 11svh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.075em;
+}
+
+.caption span { position: relative; }
+.caption svg { position: absolute; width: 108%; left: 0; top: 95%; color: #ff552b; }
+
+.stub {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: var(--stub);
+  padding: 0 var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px dashed #ffffff70;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .22em;
+  font-size: .83rem;
+}
+
+.stub::before, .stub::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.stub::before { left: -15px; }
+.stub::after { right: -15px; }
+.barcode {
+  width: 28%;
+  height: 37%;
+  background: repeating-linear-gradient(to right, #fff 0 1px, transparent 1px 4px, #fff 4px 6px,
+    transparent 6px 8px, #fff 8px 13px, transparent 13px 16px, #fff 16px 17px, transparent 17px 19px);
+}
+
+.panel { width: min(78%, 27rem); padding-block: 3rem; }
+.wordmark { margin-bottom: clamp(2.5rem, 7svh, 5.5rem); font-size: 1.65rem; font-weight: 800; letter-spacing: -.065em; }
+h1 { font-size: clamp(2.1rem, 3.5vw, 3.1rem); font-weight: 800; line-height: 1.13; letter-spacing: -.065em; }
+.intro { margin: .8rem 0 2.4rem; line-height: 1.6; }
+p, .field { color: var(--muted); }
+label { font-weight: 700; font-size: .94rem; }
+.field { position: relative; display: flex; align-items: center; margin-top: .55rem; }
+.field > svg { position: absolute; left: 1.1rem; pointer-events: none; }
+input[data-slot] {
+  padding-left: 3.1rem;
+  border-color: var(--edge);
+  color: var(--ink);
+  background: light-dark(#fff, #24221f);
+}
+input::placeholder { color: light-dark(#76716b, #b7b2ad); }
+button { cursor: pointer; }
+:focus-visible { outline: solid 3px var(--ring); outline-offset: 3px; }
+.reveal {
+  position: absolute;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: .5rem;
+}
+.reveal:hover { color: var(--ink); }
+.submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  width: 100%;
+  margin-top: 2rem;
+  min-height: 3.6rem;
+  border-radius: .8rem;
+  background: #ff582e;
+  color: #1b100c;
+  font-weight: 800;
+}
+.submit:hover { background: #ff704a; }
+.submit:disabled { cursor: wait; }
+[role="alert"] { color: var(--ring); }
+
+@media (max-width: 800px) {
+  .registration { display: block; padding: 1rem; }
+  .ticket { height: clamp(130px, 24svh, 240px); border-radius: 18px; }
+  .ticket img { object-position: 50% 23%; }
+  .ticket::after { background: linear-gradient(70deg, #130400dd, transparent 68%); }
+  .caption { font-size: clamp(2rem, 9vw, 3rem); bottom: 16%; left: 6%; }
+  .stub { display: none; }
+  .panel { width: 100%; margin: auto; padding: 1.7rem .55rem; }
+  .wordmark { margin-bottom: 1.6rem; font-size: 1.35rem; }
+  .wordmark svg { width: 32px; }
+  .intro { margin: .5rem 0 1.5rem; font-size: .94rem; }
+  .submit { margin-top: 1.5rem; }
+}
