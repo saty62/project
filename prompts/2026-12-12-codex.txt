@@ -138,3 +138,29 @@ The original test first failed with `404`. With its assertions unchanged, it now
 Only successful registration is covered. Duplicate emails and validation errors still reach the generic `500` handler. Login, JWT authentication, admin authorization and tests for invalid credentials, expired tokens and privilege escalation remain pending.
 
 **Do you approve the registration Refactor?** I’ll review the code without changing behavior, rerun the checks and stop before the duplicate-email Red.
+
+User
+yes
+
+OpenAI Codex
+I’ll review the registration code and test setup for a focused refactor, rerun the checks, and stop before writing the duplicate-email test.
+
+OpenAI Codex
+The existing test passed before the refactor. Most of the test file handles Docker, migrations and connection cleanup, so I’ll move that work into a shared Vitest fixture and keep the registration assertions and production code unchanged.
+
+OpenAI Codex
+The focused test and TypeScript checks passed with the shared fixture. I also verified that the HTTP request, database query and assertions match the original Red commit. I’ll check the full suite and confirm the disposable container is removed afterward.
+
+OpenAI Codex
+**Registration Refactor complete.** Commit `b6bb3e3` moved PostgreSQL setup, migrations and cleanup from `apps/api/test/register.test.ts` into `apps/api/test/support/postgres.ts`. Production code and test assertions are unchanged.
+
+| Check | Result |
+|---|---|
+| `npm test -- test/register.test.ts` | Passed before and after, exit 0 |
+| `npm test` | 1 passed, exit 0 |
+| `npm run typecheck` | Exit 0 |
+| `npm audit` | 0 known vulnerabilities, exit 0 |
+
+I verified the test container was removed. The suite still covers only successful registration.
+
+**Do you approve the duplicate-email Red?** I’ll write and run a test expecting `409 EMAIL_TAKEN` and exactly one stored account, then stop before changing the implementation.
