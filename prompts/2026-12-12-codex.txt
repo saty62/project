@@ -104,3 +104,37 @@ The empty Express app has no registration route. PostgreSQL connected successful
 The Red commit `edc31c7` adds only the 57-line test. Run `git show edc31c7` to review the diff. I recorded the session in `prompts/` and verified the AI co-author trailers.
 
 **Do you approve Green?** I’ll implement the minimum registration path needed to pass this test, rerun it and stop before refactoring.
+
+User
+Implement registration, login, JWT authentication and admin authorization using genuine TDD. Test duplicate emails, invalid credentials, expired tokens and privilege escalation. Stop after each Red-Green-Refactor stage for review.
+
+OpenAI Codex
+I’ll treat this as approval for the registration Green. I’ll rerun the existing Red, implement the minimum registration path, and stop for review once it passes. Duplicate emails, login, JWTs and admin authorization will each get their own test-first cycles.
+
+OpenAI Codex
+I reproduced the original failure before changing code. The test received `404` instead of `201` at line 43. I’ll keep its assertions intact and add the database setup needed to run the registration path against a fresh PostgreSQL instance.
+
+OpenAI Codex
+The Prisma schema now defines the user table, with `USER` as the database default. The registration code will send only the email and bcrypt hash to PostgreSQL, and select only the public ID, email and role for the response.
+
+OpenAI Codex
+The registration test passed. I compared its body with the Red commit and confirmed it’s unchanged. Only setup and teardown changed to apply the migration and close Prisma. I’ll verify the lockfile, typecheck and run the full current suite before stopping.
+
+OpenAI Codex
+The clean install, typecheck and full suite passed. The suite currently has one test. I committed the registration Green as `7f59ed0` and will record the review handoff in `prompts/`. I haven’t started Refactor or the next Red.
+
+OpenAI Codex
+**Registration Green passed. I’ve stopped for review.** Commit `7f59ed0` adds the controller, service, repository and Prisma migration for `POST /api/auth/register`.
+
+The original test first failed with `404`. With its assertions unchanged, it now verifies `201`, a public `USER` response and a matching bcrypt hash in PostgreSQL.
+
+| Check | Result |
+|---|---|
+| `npm test -- test/register.test.ts` | 1 passed, exit 0 |
+| `npm test` | 1 passed, exit 0 |
+| `npm run typecheck` | Exit 0 |
+| `npm audit` | 0 known vulnerabilities after pinning Prisma’s `effect` dependency |
+
+Only successful registration is covered. Duplicate emails and validation errors still reach the generic `500` handler. Login, JWT authentication, admin authorization and tests for invalid credentials, expired tokens and privilege escalation remain pending.
+
+**Do you approve the registration Refactor?** I’ll review the code without changing behavior, rerun the checks and stop before the duplicate-email Red.
