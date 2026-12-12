@@ -309,3 +309,21 @@ Registration accepts empty and oversized passwords, permits email case variants 
 In `/workspace/EventVerse`, see `docs/assessment-audit.md` for the full audit, `README.md` for setup and screenshots, and `reports/` for raw results. The chat download folder was unavailable. I saved the visible conversation in `prompts/` using the assessment’s fallback. Your personal AI reflection and final submission materials remain open.
 
 **Do you approve registration form Refactor only?** I’ll review the form’s structure, preserve its behavior and rerun the checks.
+
+User
+[https://github.com/saty62/project.git](https://github.com/saty62/project.git)
+push the code to this url complewte
+
+OpenAI Codex
+I’ll check the local history and the destination repository, then push the full committed project without overwriting any existing work. I’ll verify the remote commit afterward.
+
+OpenAI Codex
+GitHub confirms that `saty62/project` is public and that I have push access. The GitHub connector can’t transfer the original local commits intact, so I’ll use Git directly to preserve the TDD history, reports and required `prompts/` records.
+
+OpenAI Codex
+GitHub’s `main` now matches the local commit `a0529b7`. I’ll update the two documents that still say there’s no public repository, record this session in `prompts/` and verify the final push.
+
+OpenAI Codex
+Pushed [EventVerse to GitHub](https://github.com/saty62/project) and verified that `main` matches the local repository. All 21 commits are preserved, including the TDD history, test reports and AI session records.
+
+**The upload is complete. The assessment remains unfinished.** The last audit recorded 2 passing tests and 7 failures. Only registration is implemented.

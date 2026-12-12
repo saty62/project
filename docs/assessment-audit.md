@@ -100,7 +100,7 @@ The [working conventions](../AGENTS.md) require review between stages. The user 
 | All sessions, including planning, under root prompts/ | The [visible conversation](../prompts/2026-12-12-codex.txt) uses the fallback because no native export was available. Generated image outputs are referenced. Verify against any native records and include any separate sessions before submission. Never replace missing material with summaries |
 | README and interview | [README](../README.md) explains current scope, local setup, screenshots and My AI Usage. The candidate's own reflection, verification of history and interview readiness require personal review |
 | Final screenshots and test report | Current registration screenshots and actual failed/passed [results](../reports/README.md) are present. Final implemented marketplace screenshots are absent |
-| Public GitHub or private bundle | No remote, public link or submission. The README lists bundle creation and verification. The PDF provides only the literal placeholder `[upload link]` |
+| Public GitHub or private bundle | After the audit, the project was pushed to [saty62/project](https://github.com/saty62/project). Assessment submission is pending. The README lists alternative bundle instructions. The PDF provides only the literal placeholder `[upload link]` |
 | Live deployment | Optional extra credit, absent |
 
 ### Additional project requirements

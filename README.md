@@ -108,7 +108,7 @@ The [report](reports/README.md) distinguishes the passing registration cases, se
 
 ## Submission status
 
-See the [delivery checklist](docs/assessment-audit.md#process-and-delivery). No public repository, remote submission or deployment was created. When all requirements and personal records have been reviewed, use the public GitHub option or create a private bundle from all committed work. Substitute the candidate's full name for the filename below.
+The [public GitHub repository](https://github.com/saty62/project) contains the project history. The assessment is still in progress. No submission or deployment has been made. Review the [delivery checklist](docs/assessment-audit.md#process-and-delivery) before sending the repository link. For the alternative Git bundle option, substitute the candidate's full name for the filename below.
 
 ```bash
 git status --short
