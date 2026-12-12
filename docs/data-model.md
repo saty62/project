@@ -2,7 +2,7 @@
 
 [Plan and checklist](../PLAN.md) · [HTTP contract](api-contract.md)
 
-Design for review. This describes the intended Prisma models and PostgreSQL constraints. No migration or executable schema exists yet.
+This document describes the target PostgreSQL schema. The initial user migration exists. Event and booking storage are planned. See the [event deletion policy](#event-deletion-policy) for the history retention decision.
 
 ## Relationships
 
@@ -83,4 +83,14 @@ Reject unexpected row counts or constraint failures by aborting the transaction.
 - **Last seat.** Two buyers see one seat. The first successful decrement and insert commit together. The second writer sees zero after waiting and cannot create a booking. A rollback leaves the seat available.
 - **Double cancellation.** Two requests can discover the same booking. Only the request that transitions it from confirmed can restore seats. If it rolls back, the other may still succeed.
 - **Edits.** An overlapping price edit and purchase yield one consistent price. The committed event start governs future eligibility. An edit cannot overwrite a more recent seat count.
-- **Deletion policy proposed for review.** Remove an event from listings, search, booking and admin writes. Retain its code and row for history. Existing confirmed bookings remain visible, and their owners can still cancel before start against that retained inventory. Explain this consequence in the admin confirmation. The brief does not specify automatic cancellation, refunds or code reuse.
+
+## Event deletion policy
+
+**Decision — soft delete.** An admin removes an event from sale while preserving the event row and its booking history. This keeps each booking linked to the correct event and preserves its purchase amount. The assessment leaves code reuse and the treatment of existing bookings open. These are the chosen rules for implementation.
+
+1. An authorized `DELETE /api/events/:id` locks the event and sets `deletedAt` once. Success returns 204. A missing or already deleted event returns 404 `EVENT_NOT_FOUND`. Deletion never changes seat counts or booking status.
+2. Exclude deleted events from the upcoming list and search. Booking, editing and adding seats to a deleted event return 404. Keep the event code reserved under the same unique constraint. Reusing it on another event returns 409 `EVENT_CODE_TAKEN`.
+3. Keep the booking foreign key restrictive. Never cascade-delete bookings. In My Bookings, retain confirmed and cancelled entries with their original ticket counts, prices, times and statuses. Mark the event summary with `deleted: true`. Deletion does not trigger an automatic cancellation or refund.
+4. The owner may still cancel a confirmed booking once before the retained event's start. Restore seats on that row without making the event available again. Explain this policy in the admin deletion confirmation.
+
+**Concurrent writes.** Use the same event lock for deletion, purchases and seat changes. If a booking commits first, it remains in history. If deletion commits first, the waiting writer must recheck `deletedAt` and reject a new purchase or seat addition. Owner cancellation uses the retained row and the usual time and status guards.

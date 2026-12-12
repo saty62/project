@@ -1,6 +1,6 @@
 # EventVerse assessment plan
 
-**Stage 0 · Planning only · Awaiting review.** No implementation, migrations, test runs, commits or approvals are claimed. The first permitted behavior after approval would be the **Red** for registration. The working rules are in [AGENTS.md](AGENTS.md).
+**Implementation plan.** The first registration cycle is complete. The next focus is access to the event API. See [working conventions](AGENTS.md) for review gates and [event deletion policy](docs/data-model.md#event-deletion-policy) for booking retention.
 
 | Review item | Where to look |
 |---|---|
@@ -134,8 +134,8 @@ Each milestone contains small, individually reviewed cycles. Approval of the pla
 
 Start the Docker database and test workflow with the harness. Extend Swagger, seeds, CI, documentation and history as each feature lands. Audit them together in M8. No external publication is implied.
 
-### First review decision
+### Review decisions
 
-**Proposed first Red — successful registration (A1).** After approval, create a fresh repository and only the harness needed to run a Supertest request against an empty Express app and a disposable PostgreSQL database. Write one test for a valid new registration. Expect 201, a public USER identity, no credential fields and a persisted account with a matching bcrypt digest. Check the response before inspecting persistence. A missing route may produce 404. Only the actual run establishes Red. Stop with the failure and diff before adding a handler, account migration or business logic.
+**Registration (A1).** The first cycle covered successful registration against disposable PostgreSQL. Duplicate email handling, validation and the remaining authentication cases are still open.
 
-Other choices for review are normalized event codes, a single configured currency with decimal strings, metadata-only PUT, an exclusive upper date bound, and retaining deleted events for existing bookings. See the linked contracts for precise behavior. The assessment does not specify these details.
+**Events (E1–E5, B2).** Start with the common authentication requirement, then cover access for verified members and admins, validation, persistence and search in reviewed cycles. Use soft deletion to preserve booking history. Include tests for reserved codes, visibility, cancellation and writes racing deletion when those behaviors are introduced.

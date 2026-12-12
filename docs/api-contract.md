@@ -2,7 +2,7 @@
 
 [Plan and checklist](../PLAN.md) · [Database and transactions](data-model.md)
 
-The assessment specifies the 11 methods, paths and permissions below, plus the `tickets` and `seats` request keys. Field names elsewhere, validation limits, query semantics, envelopes, status codes and deletion behavior are proposed for review. This is a design contract. Swagger UI and the executable OpenAPI description come later.
+The assessment specifies the 11 methods, paths and permissions below, plus the `tickets` and `seats` request keys. The other field names, validation limits, query semantics, envelopes and status codes are design choices. See the [event deletion policy](data-model.md#event-deletion-policy) for booking retention. This contract describes target behavior.
 
 ## Access and responses
 
@@ -18,7 +18,7 @@ Success is `{ "data": ... }`, with the indicated type or array in `data`. A 204 
 | E2 | `GET /api/events` | Member | None | 200 Event[] | All active upcoming events, including sold out |
 | E3 | `GET /api/events/search` | Member | Filters below | 200 Event[] | 422 invalid or inverted range |
 | E4 | `PUT /api/events/:id` | Admin | EventDetails | 200 Event | 404 missing, 409 duplicate code belonging to another event |
-| E5 | `DELETE /api/events/:id` | Admin | None | 204 | 404 missing or already removed |
+| E5 | `DELETE /api/events/:id` | Admin | None | 204 | Soft delete. Retain bookings and reserve the code. Return 404 if missing or already removed |
 | B1 | `POST /api/events/:id/book` | Member | `{"tickets":2}` | 201 Booking | 404 missing, 409 started or insufficient seats, 422 invalid count |
 | B2 | `POST /api/events/:id/add-seats` | Admin | `{"seats":50}` | 200 Event | 404 missing, 409 capacity overflow, 422 invalid count |
 | B3 | `GET /api/bookings/me` | Member | None | 200 Booking[] | Owner only, both statuses, newest first |
