@@ -4,7 +4,7 @@ Read [the plan](PLAN.md), [API contract](docs/api-contract.md) and [data model](
 
 ## Review gates
 
-Planning is the current stage. Wait for explicit approval before starting the first Red. Approval covers one stage at a time. Stop after **each Red, each Green and each Refactor**, including when a stage is short. The next step requires the user's review and approval. A question or silence does not grant approval.
+The user approved the first Red for registration after reviewing the plan. Approval covers one stage at a time. Stop after **each Red, each Green and each Refactor**, including when a stage is short. The next step requires the user's review and approval. A question or silence does not grant approval.
 
 1. **Red** — Choose one observable behavior. State the expectation, write the smallest meaningful test and run it against the current system. Show the command, exit status and actual failure. Fix broken test setup first. A missing dependency, broken import, dead database or unrelated failure does not establish Red. If the test passes, investigate before changing production code. Stop.
 2. **Green** — After approval, implement just enough to meet the tested behavior. Run the same test and relevant regression tests. Report actual outcomes, outstanding failures and changed files. Leave unrelated cleanup for review. Stop.

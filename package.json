@@ -1,0 +1,13 @@
+{
+  "name": "eventverse",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "engines": { "node": ">=24 <25" },
+  "overrides": {
+    "archiver-utils": { "glob": "^14.0.6" }
+  },
+  "scripts": {
+    "test": "npm test --workspace @eventverse/api --",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}
