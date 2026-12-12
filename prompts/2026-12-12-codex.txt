@@ -1,0 +1,69 @@
+OpenAI Codex
+
+User
+Act as a senior full-stack software engineer and TDD mentor. I am building the Incubyte Event Ticket Booking System assessment named EventVerse. Read the provided output.pdf and follow every mandatory requirement.\
+\
+Tech stack: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Express, PostgreSQL, Prisma, JWT, bcrypt, Zod, Vitest, Supertest, React Testing Library, Playwright and Docker.\
+\
+Requirements:\
+1\. Use a clean modular monolith with separate controllers, services and database access.\
+2\. Implement every required API endpoint and business rule from the assessment.\
+3\. Follow genuine Red-Green-Refactor TDD. Write and execute failing tests before implementation. Stop after each stage for my review.\
+4\. Protect against concurrent overbooking and double cancellation using database transactions and atomic updates.\
+5\. Implement secure role-based authentication, input validation and consistent errors.\
+6\. Build a polished, responsive and accessible event booking interface.\
+7\. Never fake tests, coverage, commit history or implementation results.\
+8\. Add the required AI co-author trailer to every AI-assisted commit, and keep complete AI session histories in prompts/ as specified by the assessment. Never commit secrets.\
+9\. Include Swagger, Docker setup, seed data, GitHub Actions and comprehensive documentation.\
+10\. Do not copy existing assessment repositories.\
+\
+First, produce a requirements checklist, architecture plan, database schema, API contract, test strategy and implementation milestones. Save the working conventions in AGENTS.md. Do not implement business functionality yet. Wait for my approval before proceeding to the first TDD cycle.
+
+OpenAI Codex
+I’ll locate `output.pdf` and check the workspace for existing instructions. Then I’ll turn the assessment into a reviewable plan and save the working conventions in `AGENTS.md`. I’ll use the cloud environment runtime skill for workspace guidance and stop before the first TDD cycle.
+
+OpenAI Codex
+I’ll also use the PDF skill to check the assessment’s wording, especially the endpoint names, submission rules, and AI attribution format.
+
+OpenAI Codex
+The cloud workspace has no checkout or PDF. I’ll use the Google Drive skill to look for the supplied file by name and check for an Incubyte assessment match. I’ll keep any unverified requirements clearly marked.
+
+OpenAI Codex
+I found the four-page Incubyte assessment in Drive. Its PDF title is `output`. I verified 11 routes, including protected event listing and search. The assessment also requires the original AI conversations and two empty lines before each AI co-author trailer. I’ll carry those details into the checklist and working conventions.
+
+OpenAI Codex
+I saved the review gates in `AGENTS.md`. Each Red, Green, and Refactor stage will stop for your approval. I’ll now document the database design, including how to handle a cancellation that waits for a lock until after the event starts.
+
+OpenAI Codex
+The schema now defines how to keep available seats plus confirmed tickets equal to capacity. I’ve marked deletion as a design choice for review. My proposal hides deleted events from new sales while preserving booking history and the owner’s right to cancel before the start.
+
+OpenAI Codex
+The API contract covers all 11 routes. It separates the assessment’s required methods, permissions, and request keys from proposed choices such as error codes and date-range boundaries. I’ll map each route to tests and milestones so you can review what will count as evidence.
+
+OpenAI Codex
+The checklist now distinguishes Incubyte’s requirements from your added engineering requirements. The PDF gives two submission options, but its bundle upload destination is only `[upload link]`. I’ve flagged that for the delivery milestone.
+
+OpenAI Codex
+The plan and eight milestones are drafted. I’ll compare the route list directly with the PDF and check the document links. This session has no native chat export available to me, so I’ll use the assessment’s fallback and save the visible conversation verbatim in `prompts/`.
+
+OpenAI Codex
+The document checks matched all 11 methods and paths, the four admin-only actions, and owner-only cancellation. All 15 internal links resolved. The cloud computer wouldn’t let me create the chat download folder, so the review files are in the shared workspace at `/workspace/EventVerse/`.
+
+OpenAI Codex
+**Planning is complete. I’m waiting for your approval before the first Red.** No application code, migrations, tests or commits were created.
+
+I reviewed the four-page Incubyte assessment in Drive. Its embedded title is `output`. I verified all **11 required routes** against the PDF, including protected listing and search, four admin-only actions and owner-only cancellation.
+
+The files are in `/workspace/EventVerse/`. The chat download folder was unavailable, so I couldn’t attach copies.
+
+| File | Contents |
+|---|---|
+| `PLAN.md` | Requirements checklist, modular architecture, test strategy and eight milestones |
+| `docs/data-model.md` | PostgreSQL schema, constraints and transactions for booking and cancellation |
+| `docs/api-contract.md` | Permissions, payloads, filters, response types and errors |
+| `AGENTS.md` | Review gates, TDD evidence, AI attribution and secret handling |
+| `prompts/2026-12-12-codex.txt` | Verbatim copy of the visible conversation using the assessment’s fallback because native export was unavailable |
+
+**Key design choice for review.** I propose retaining deleted events for booking history while blocking new sales. Owners could still cancel before the start. Booking and cancellation would lock the event first, recheck the time after waiting and update inventory atomically.
+
+**Do you approve the first Red for `POST /api/auth/register`?** I’ll set up the minimal harness, write and run one registration test, then stop with the actual failure and diff before implementing the endpoint.
