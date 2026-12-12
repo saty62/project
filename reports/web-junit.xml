@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="0" errors="0" time="10.183192047">
+    <testsuite name="e2e/registration.test.ts" timestamp="2026-12-12T23:33:25.867Z" hostname="cd0f51850ea6" tests="1" failures="0" errors="0" skipped="0" time="10.183192047">
+        <testcase classname="e2e/registration.test.ts" name="creates an account through the accessible registration form" time="2.244754645">
+        </testcase>
+    </testsuite>
+</testsuites>

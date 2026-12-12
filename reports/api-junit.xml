@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="8" failures="7" errors="0" time="18.009981675">
+    <testsuite name="test/booking-concurrency.test.ts" timestamp="2026-12-12T23:33:10.712Z" hostname="cd0f51850ea6" tests="1" failures="1" errors="0" skipped="0" time="10.206334423">
+        <testcase classname="test/booking-concurrency.test.ts" name="sells the last seat to exactly one of two concurrent buyers" time="0.13532107">
+            <failure message="expected [ 404, 404 ] to deeply equal [ 201, 409 ]" type="AssertionError">
+AssertionError: expected [ 404, 404 ] to deeply equal [ 201, 409 ]
+
+- Expected
++ Received
+
+  [
+-   201,
+-   409,
++   404,
++   404,
+  ]
+
+ ❯ test/booking-concurrency.test.ts:53:59
+            </failure>
+            <failure message="both writers must reach the event lock: expected +0 to be 2 // Object.is equality" type="AssertionError">
+AssertionError: both writers must reach the event lock: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/booking-concurrency.test.ts:54:66
+            </failure>
+            <failure message="expected [ { capacity: 1, seats_available: 1 } ] to deeply equal [ Array(1) ]" type="AssertionError">
+AssertionError: expected [ { capacity: 1, seats_available: 1 } ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+      &quot;capacity&quot;: 1,
+-     &quot;seats_available&quot;: 0,
++     &quot;seats_available&quot;: 1,
+    },
+  ]
+
+ ❯ test/booking-concurrency.test.ts:57:27
+            </failure>
+            <failure message="expected [] to have a length of 1 but got +0" type="AssertionError">
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/booking-concurrency.test.ts:62:25
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="test/event-access.test.ts" timestamp="2026-12-12T23:33:10.716Z" hostname="cd0f51850ea6" tests="6" failures="6" errors="0" skipped="0" time="0.078196206">
+        <testcase classname="test/event-access.test.ts" name="post /api/events rejects requests without a bearer token" time="0.059713798">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+        <testcase classname="test/event-access.test.ts" name="get /api/events rejects requests without a bearer token" time="0.005615774">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+        <testcase classname="test/event-access.test.ts" name="get /api/events/search?category=concert rejects requests without a bearer token" time="0.00328496">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+        <testcase classname="test/event-access.test.ts" name="put /api/events/234ddf0a-51be-427f-b7ac-22d… rejects requests without a bearer token" time="0.003119985">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+        <testcase classname="test/event-access.test.ts" name="delete /api/events/234ddf0a-51be-427f-b7ac-22d… rejects requests without a bearer token" time="0.002323921">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+        <testcase classname="test/event-access.test.ts" name="post /api/events/234ddf0a-51be-427f-b7ac-22d… rejects requests without a bearer token" time="0.002199381">
+            <failure message="expected 404 to be 401 // Object.is equality" type="AssertionError">
+AssertionError: expected 404 to be 401 // Object.is equality
+
+- Expected
++ Received
+
+- 401
++ 404
+
+ ❯ test/event-access.test.ts:29:27
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="test/register.test.ts" timestamp="2026-12-12T23:33:10.721Z" hostname="cd0f51850ea6" tests="1" failures="0" errors="0" skipped="0" time="7.725451046">
+        <testcase classname="test/register.test.ts" name="POST /api/auth/register creates a USER with a private bcrypt password hash" time="0.648412949">
+        </testcase>
+    </testsuite>
+</testsuites>

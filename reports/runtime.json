@@ -1,0 +1,690 @@
+{
+  "timestamp": "2026-12-12T23:33:55.556Z",
+  "version": "17.12",
+  "tables": [
+    {
+      "tablename": "_prisma_migrations"
+    },
+    {
+      "tablename": "users"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "valid account",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "duplicate",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "malformed JSON",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "unsupported media type",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "same address in uppercase",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "invalid address",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "empty password",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "over bcrypt byte limit",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "extra role field",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "concurrent duplicate 1",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "concurrent duplicate 2",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "registered account",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/events/search",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "PUT",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "DELETE",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9/book",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9/add-seats",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/bookings/me",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/bookings/234ddf0a-51be-427f-b7ac-22df6290f6b9/cancel",
+      "status": 404,
+      "type": "text/html"
+    }
+  ],
+  "observedRows": {
+    "case_variants": 2,
+    "race_rows": 1,
+    "admins": 0
+  },
+  "chromium": "156.0.8078.79",
+  "pages": [
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "Create account · EventVerse",
+      "textLength": 166,
+      "forms": 1,
+      "headings": 1,
+      "controls": 4,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "targets": [
+            [
+              ".caption"
+            ],
+            [
+              ".caption > span"
+            ],
+            [
+              ".stub > span:nth-child(1)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/register",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "Create account · EventVerse",
+      "textLength": 166,
+      "forms": 1,
+      "headings": 1,
+      "controls": 4,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "targets": [
+            [
+              ".caption"
+            ],
+            [
+              ".caption > span"
+            ],
+            [
+              ".stub > span:nth-child(1)"
+            ]
+          ]
+        }
+      ],
+      "keyboard": {
+        "colors": {
+          "background": "rgb(250, 249, 245)",
+          "input": "rgb(255, 255, 255)",
+          "border": "rgb(204, 201, 194)",
+          "placeholder": "rgb(118, 113, 107)",
+          "button": "rgb(255, 88, 46)",
+          "buttonText": "rgb(27, 16, 12)"
+        },
+        "tabOrder": [
+          {
+            "label": "email",
+            "outline": "solid"
+          },
+          {
+            "label": "password",
+            "outline": "solid"
+          },
+          {
+            "label": "Show password",
+            "outline": "solid"
+          },
+          {
+            "label": "Create account",
+            "outline": "solid"
+          }
+        ],
+        "status": 201,
+        "confirmation": "Account created\n\nWelcome to EventVerse. Your registration is complete.",
+        "violations": [],
+        "incomplete": [
+          {
+            "rule": "color-contrast",
+            "targets": [
+              [
+                ".caption"
+              ],
+              [
+                ".caption > span"
+              ],
+              [
+                ".stub > span:nth-child(1)"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/bookings",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/admin",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "Create account · EventVerse",
+      "textLength": 156,
+      "forms": 1,
+      "headings": 1,
+      "controls": 4,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "targets": [
+            [
+              ".caption"
+            ],
+            [
+              ".caption > span"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/register",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "Create account · EventVerse",
+      "textLength": 156,
+      "forms": 1,
+      "headings": 1,
+      "controls": 4,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "targets": [
+            [
+              ".caption"
+            ],
+            [
+              ".caption > span"
+            ]
+          ]
+        }
+      ],
+      "keyboard": {
+        "colors": {
+          "background": "rgb(23, 22, 21)",
+          "input": "rgb(36, 34, 31)",
+          "border": "rgb(103, 98, 93)",
+          "placeholder": "rgb(183, 178, 173)",
+          "button": "rgb(255, 88, 46)",
+          "buttonText": "rgb(27, 16, 12)"
+        },
+        "tabOrder": [
+          {
+            "label": "email",
+            "outline": "solid"
+          },
+          {
+            "label": "password",
+            "outline": "solid"
+          },
+          {
+            "label": "Show password",
+            "outline": "solid"
+          },
+          {
+            "label": "Create account",
+            "outline": "solid"
+          }
+        ],
+        "status": 201,
+        "confirmation": "Account created\n\nWelcome to EventVerse. Your registration is complete.",
+        "violations": [],
+        "incomplete": [
+          {
+            "rule": "color-contrast",
+            "targets": [
+              [
+                ".caption"
+              ],
+              [
+                ".caption > span"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/login",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/bookings",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/admin",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "Page unavailable · EventVerse",
+      "textLength": 16,
+      "forms": 0,
+      "headings": 1,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "path": "/register",
+      "width": 320,
+      "height": 640,
+      "colorScheme": "light",
+      "title": "Create account · EventVerse",
+      "textLength": 156,
+      "forms": 1,
+      "headings": 1,
+      "controls": 4,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [],
+      "incomplete": [
+        {
+          "rule": "color-contrast",
+          "targets": [
+            [
+              ".caption"
+            ],
+            [
+              ".caption > span"
+            ]
+          ]
+        }
+      ],
+      "keyboard": {
+        "colors": {
+          "background": "rgb(250, 249, 245)",
+          "input": "rgb(255, 255, 255)",
+          "border": "rgb(204, 201, 194)",
+          "placeholder": "rgb(118, 113, 107)",
+          "button": "rgb(255, 88, 46)",
+          "buttonText": "rgb(27, 16, 12)"
+        },
+        "tabOrder": [
+          {
+            "label": "email",
+            "outline": "solid"
+          },
+          {
+            "label": "password",
+            "outline": "solid"
+          },
+          {
+            "label": "Show password",
+            "outline": "solid"
+          },
+          {
+            "label": "Create account",
+            "outline": "solid"
+          }
+        ],
+        "status": 201,
+        "confirmation": "Account created\n\nWelcome to EventVerse. Your registration is complete.",
+        "violations": [],
+        "incomplete": [
+          {
+            "rule": "color-contrast",
+            "targets": [
+              [
+                ".caption"
+              ],
+              [
+                ".caption > span"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "browserCoverage": {
+    "total": {
+      "lines": {
+        "total": 23,
+        "covered": 19,
+        "skipped": 0,
+        "pct": 82.6
+      },
+      "statements": {
+        "total": 24,
+        "covered": 19,
+        "skipped": 0,
+        "pct": 79.16
+      },
+      "functions": {
+        "total": 6,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 83.33
+      },
+      "branches": {
+        "total": 25,
+        "covered": 16,
+        "skipped": 0,
+        "pct": 64
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": "Unknown"
+      }
+    },
+    "files": {
+      "src/components/ui/input.tsx": {
+        "lines": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "src/Registration.tsx": {
+        "lines": {
+          "total": 20,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 80
+        },
+        "functions": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "statements": {
+          "total": 21,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 76.19
+        },
+        "branches": {
+          "total": 20,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 65
+        }
+      },
+      "src/main.tsx": {
+        "lines": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 0,
+          "covered": 0,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 4,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 50
+        }
+      }
+    }
+  }
+}

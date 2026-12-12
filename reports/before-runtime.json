@@ -1,0 +1,404 @@
+{
+  "timestamp": "2026-12-12T23:25:10.573Z",
+  "version": "17.12",
+  "tables": [
+    {
+      "tablename": "_prisma_migrations"
+    },
+    {
+      "tablename": "users"
+    }
+  ],
+  "responses": [
+    {
+      "scenario": "valid account",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "duplicate",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "same address in uppercase",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "invalid address",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "empty password",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "over bcrypt byte limit",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "extra role field",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "concurrent duplicate 1",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 201,
+      "type": "application/json",
+      "role": "USER",
+      "userFields": [
+        "email",
+        "id",
+        "role"
+      ]
+    },
+    {
+      "scenario": "concurrent duplicate 2",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 500,
+      "type": "application/json",
+      "errorCode": "INTERNAL_ERROR"
+    },
+    {
+      "scenario": "registered account",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/events",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/events/search",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "PUT",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "DELETE",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9/book",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/events/234ddf0a-51be-427f-b7ac-22df6290f6b9/add-seats",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "GET",
+      "path": "/api/bookings/me",
+      "status": 404,
+      "type": "text/html"
+    },
+    {
+      "scenario": "no bearer token",
+      "method": "POST",
+      "path": "/api/bookings/234ddf0a-51be-427f-b7ac-22df6290f6b9/cancel",
+      "status": 404,
+      "type": "text/html"
+    }
+  ],
+  "observedRows": {
+    "case_variants": 2,
+    "race_rows": 1,
+    "admins": 0
+  },
+  "chromium": "156.0.8078.79",
+  "pages": [
+    {
+      "path": "/",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/register",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/login",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/bookings",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/admin",
+      "width": 1440,
+      "height": 900,
+      "colorScheme": "light",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/register",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/login",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/bookings",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    },
+    {
+      "path": "/admin",
+      "width": 390,
+      "height": 844,
+      "colorScheme": "dark",
+      "title": "EventVerse",
+      "textLength": 0,
+      "forms": 0,
+      "headings": 0,
+      "controls": 0,
+      "overflow": false,
+      "axeVersion": "4.14.1",
+      "violations": [
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "nodes": 1
+        }
+      ],
+      "incomplete": []
+    }
+  ]
+}

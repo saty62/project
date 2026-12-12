@@ -1,0 +1,9 @@
+install	2026-12-12T23:32:17Z	npm ci --no-audit	0
+audit	2026-12-12T23:32:33Z	npm audit	0
+lint	2026-12-12T23:32:34Z	npm run lint	0
+types	2026-12-12T23:32:36Z	npm run typecheck	0
+build	2026-12-12T23:32:42Z	npm run build	0
+schema	2026-12-12T23:32:45Z	npm exec --workspace @eventverse/api -- prisma validate	0
+api	2026-12-12T23:32:47Z	npm run coverage:api	1
+web	2026-12-12T23:33:10Z	npm run coverage:web	0
+runtime	2026-12-12T23:33:25Z	npm run --silent audit:runtime	0

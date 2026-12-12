@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="1" failures="1" errors="0" time="11.390799746">
+    <testsuite name="e2e/registration.test.ts" timestamp="2026-12-12T23:24:45.479Z" hostname="cd0f51850ea6" tests="1" failures="1" errors="0" skipped="0" time="11.390799746">
+        <testcase classname="e2e/registration.test.ts" name="creates an account through the accessible registration form" time="4.813203355">
+            <failure message="Expected a visible, named Create account form: expected false to be true // Object.is equality" type="AssertionError">
+AssertionError: Expected a visible, named Create account form: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ e2e/registration.test.ts:35:8
+
+Caused by: Caused by: Error: Matcher did not succeed in time.
+ ❯ e2e/registration.test.ts:33:5
+            </failure>
+        </testcase>
+    </testsuite>
+</testsuites>
