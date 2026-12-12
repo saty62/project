@@ -1,6 +1,6 @@
 # EventVerse assessment plan
 
-**Implementation plan.** The first registration cycle is complete. The next focus is access to the event API. See [working conventions](AGENTS.md) for review gates and [event deletion policy](docs/data-model.md#event-deletion-policy) for booking retention.
+**Review status.** The successful API registration cycle is complete. The registration form is at Green. Event access and last-seat booking remain at Red. See the [assessment audit](docs/assessment-audit.md), [measured test results](reports/README.md), [review gates](AGENTS.md) and [event deletion policy](docs/data-model.md#event-deletion-policy).
 
 | Review item | Where to look |
 |---|---|
@@ -81,7 +81,7 @@ Controllers handle transport only. Services receive trusted identities and valid
 
 ## Test strategy
 
-Start with one externally visible behavior at a time. Each test must first fail for the intended reason. For every Red, Green and Refactor, present the command, exit status, relevant output, changed files and next proposed step, then **stop for review**. Retain evidence of failed attempts. The following cases are planned, with no results yet.
+Start with one externally visible behavior at a time. Each test must first fail for the intended reason. For every Red, Green and Refactor, present the command, exit status, relevant output, changed files and next proposed step, then **stop for review**. Retain evidence of failed attempts. The following tables describe the target suite. See the [test report](reports/README.md) for cases actually exercised.
 
 | Layer | Tool and boundary | What to demonstrate |
 |---|---|---|
