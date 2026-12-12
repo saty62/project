@@ -21,12 +21,17 @@
     "test": "npm test --workspace @eventverse/api --",
     "test:web": "npm test --workspace @eventverse/web --",
     "test:all": "npm test --workspaces",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "coverage:api": "npm test --workspace @eventverse/api -- --coverage.enabled --coverage.provider=v8 \"--coverage.include=src/**/*.ts\" \"--coverage.exclude=src/generated/**\" --coverage.reportOnFailure --coverage.reporter=text --coverage.reporter=json-summary --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml",
+    "coverage:web": "npm test --workspace @eventverse/web -- --coverage.enabled --coverage.provider=v8 \"--coverage.include=src/**/*.{ts,tsx}\" --coverage.reportOnFailure --coverage.reporter=text --coverage.reporter=json-summary --reporter=default --reporter=junit --outputFile.junit=coverage/junit.xml",
+    "audit:runtime": "npm exec --workspace @eventverse/web -- vite build --sourcemap hidden --outDir coverage/site --logLevel error && node scripts/inspect-runtime.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/istanbul-lib-coverage": "^2.1.2",
+    "ast-v8-to-istanbul": "^1.1.1",
     "eslint": "^10.17.0",
     "typescript-eslint": "^8.75.0"
   }
