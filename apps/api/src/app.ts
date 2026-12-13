@@ -1,3 +1,4 @@
+import { docs } from './docs.js';
 import { market } from './modules/market/routes.js';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
@@ -7,6 +8,7 @@ import { Problem, errors } from './shared/errors.js';
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  app.use('/api', docs);
   app.use(express.json({ limit: '32kb' }));
   app.use(
     '/api/auth',
