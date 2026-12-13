@@ -1,0 +1,292 @@
+.switch {
+  display: block;
+  text-align: center;
+  margin-top: 24px;
+  color: var(--ring);
+  font-weight: 800;
+  text-decoration: underline;
+}
+.market {
+  color-scheme: light;
+  background: #f7f6f2;
+  color: #211e1a;
+  min-height: 100svh;
+  --muted: #625e57;
+  --ring: #b02d04;
+}
+.market
+  :is(
+    header,
+    nav,
+    footer,
+    button,
+    .bar,
+    summary,
+    .manage,
+    .poster,
+    .info p,
+    .top strong,
+    .history article
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.market :is(header, footer, .manage, .poster) {
+  justify-content: space-between;
+}
+.market button,
+summary {
+  font-weight: 750;
+  font-size: 0.9rem;
+  padding: 11px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.market button:hover,
+summary:hover {
+  background: #ebe9e3;
+}
+.market .primary,
+.market .primary:hover {
+  background: #ff6036;
+  color: #1d110e;
+  padding-inline: 23px;
+}
+.market .primary:hover {
+  background: #ff805b;
+}
+.market button:disabled {
+  background: #e5e3de;
+  color: #56524e;
+  cursor: default;
+}
+.top {
+  padding: 15px max(4%, calc((100% - 1140px) / 2));
+  border-bottom: 1px solid #dfdcd6;
+  background: white;
+}
+.top strong {
+  font-size: 23px;
+  letter-spacing: -1.4px;
+}
+.market [aria-pressed='true'],
+.market [aria-pressed='true']:hover {
+  background: #201d1b;
+  color: white;
+}
+.layout {
+  max-width: 1140px;
+  width: 92%;
+  margin: auto;
+  padding: 50px 0;
+}
+.heading {
+  flex-wrap: wrap;
+}
+.heading span {
+  color: #ff582e;
+}
+.market small {
+  font-weight: 850;
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  color: #a33412;
+}
+.market h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.market input {
+  display: block;
+  padding: 10px;
+  border: 1px solid #bdbab5;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+  font-weight: 500;
+  background: white;
+}
+.filters {
+  margin-top: 25px;
+  background: #fff;
+  border: 1px solid #dfddd6;
+  border-radius: 16px;
+  padding: 9px 14px;
+}
+.bar {
+  float: left;
+  width: calc(100% - 110px);
+}
+.bar input {
+  border: 0;
+  flex: 1;
+}
+.filters summary {
+  justify-content: center;
+}
+.inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 14px;
+  clear: both;
+  padding: 18px 0;
+}
+.filters details button {
+  display: inline-flex;
+}
+.market [role='status'] {
+  min-height: 42px;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+}
+.market article,
+.box {
+  background: white;
+  border: 1px solid #e2dfd7;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 6px 17px #28150006;
+  overflow-wrap: anywhere;
+}
+.poster {
+  background:
+    linear-gradient(#130b0c12, #120900b0),
+    url(./assets/live.webp) center 42% / cover;
+  height: 160px;
+  padding: 20px;
+  color: white;
+}
+.poster.p1 {
+  background: repeating-radial-gradient(ellipse at 95% 105%, #201843 0 11px, #9480ff 12px 18px);
+}
+.poster.p2 {
+  background: repeating-linear-gradient(125deg, #803420 0 20px, #ff7954 21px 40px, #541b1b 41px 61px);
+}
+.poster.p3 {
+  background: repeating-radial-gradient(circle at 70% 45%, #103833 0 18px, #6ed6ac 19px 28px);
+}
+.poster small {
+  background: #fff;
+  color: #201c19;
+  border-radius: 30px;
+  padding: 6px 14px;
+  align-self: start;
+  letter-spacing: 0.04em;
+}
+.poster b {
+  align-self: end;
+  text-shadow: 0 2px 8px black;
+  font-size: 1.6rem;
+  white-space: nowrap;
+  letter-spacing: -1px;
+}
+.info {
+  padding: 21px;
+}
+.info p,
+.history p {
+  font-size: 14px;
+  line-height: 1.9;
+}
+.info footer {
+  border-top: 1px dashed #d2d0c8;
+  padding-top: 15px;
+  margin-top: 19px;
+}
+.info strong {
+  font-size: 20px;
+}
+.manage {
+  margin-top: 14px;
+  border-top: 1px solid #eee;
+  padding-top: 8px;
+}
+.manage button {
+  padding: 10px;
+}
+.manage button:last-child,
+.history button {
+  color: #aa3014;
+}
+.history article {
+  padding: 26px;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 15px;
+}
+.history article div {
+  flex: 1;
+  min-width: min(100%, 210px);
+}
+.history h2 {
+  margin: 4px 0;
+}
+.box {
+  margin: auto;
+  padding: 28px;
+  width: min(92%, 510px);
+  max-height: 90svh;
+  overflow: auto;
+  color: #211e1a;
+}
+.box::backdrop {
+  background: #14100ec2;
+}
+.box h2 {
+  margin: 0;
+}
+.box form {
+  display: grid;
+  gap: 18px;
+}
+.box .inputs {
+  grid-template-columns: 1fr 1fr;
+}
+.box label {
+  min-width: 0;
+}
+.box button {
+  justify-content: center;
+}
+@media (max-width: 640px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  .top nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .layout {
+    padding-top: 26px;
+  }
+  .market h1 {
+    font-size: 32px;
+  }
+  .bar {
+    float: none;
+    width: 100%;
+  }
+  .filters summary {
+    margin-top: 6px;
+  }
+  .box .inputs {
+    grid-template-columns: 1fr;
+  }
+  .market .primary {
+    padding-inline: 16px;
+  }
+  .history article {
+    display: grid;
+  }
+}

@@ -3,7 +3,7 @@ import { ArrowRight, CircleCheck, Eye, EyeOff, LockKeyhole, Mail } from 'lucide-
 import { Input } from './components/ui/input';
 import concert from './assets/live.webp';
 
-function ConcertTicket() {
+export function ConcertTicket() {
   return (
     <div className="ticket" aria-hidden="true">
       <img src={concert} alt="" className="absolute inset-0 size-full object-cover" />
@@ -112,6 +112,7 @@ export function Registration() {
             </button>
           </form>
         )}
+        <a href="/" className="switch">Sign in</a>
       </section>
     </main>
   );
