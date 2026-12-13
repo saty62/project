@@ -1,17 +1,27 @@
-import { randomUUID } from 'node:crypto';
-import express, { type ErrorRequestHandler } from 'express';
-import { register } from './modules/auth/auth.controller.js';
-
-const internalError: ErrorRequestHandler = (_error, _req, res, _next) => {
-  res.status(500).json({
-    error: { code: 'INTERNAL_ERROR', message: 'Unexpected error.', requestId: randomUUID() },
-  });
-};
+import express from 'express';
+import { rateLimit } from 'express-rate-limit';
+import { register, login, member, admin } from './modules/auth/auth.controller.js';
+import { Problem, errors } from './shared/errors.js';
 
 export function createApp() {
   const app = express();
-  app.use(express.json());
+  app.disable('x-powered-by');
+  app.use(express.json({ limit: '32kb' }));
+  app.use(
+    '/api/auth',
+    rateLimit({
+      windowMs: 60000,
+      limit: 30,
+      handler: (_req, _res, next) => next(new Problem(429, 'RATE_LIMITED', 'Try again in one minute.')),
+    }),
+  );
   app.post('/api/auth/register', register);
-  app.use(internalError);
+  app.post('/api/auth/login', login);
+  app.use(['/api/events', '/api/bookings'], member);
+  app.post('/api/events', admin);
+  app.use('/api', () => {
+    throw new Problem(404, 'ROUTE_NOT_FOUND', 'Unknown route.');
+  });
+  app.use(errors);
   return app;
 }

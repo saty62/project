@@ -15,7 +15,10 @@
     "@prisma/client": "7.10.1",
     "bcrypt": "6.0.0",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "jose": "^6.3.1",
     "pg": "8.23.1",
+    "swagger-ui-dist": "^5.36.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -25,7 +28,6 @@
     "@types/node": "^24.19.5",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
-    "jose": "^6.3.1",
     "prisma": "7.10.1",
     "supertest": "^7.3.2",
     "typescript": "^6.0.3",
