@@ -1,5 +1,4 @@
 import { randomBytes, randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import bcrypt from 'bcrypt';
 import { SignJWT } from 'jose';
 import request from 'supertest';
@@ -9,7 +8,6 @@ import { contendForEvent } from './support/event-lock.js';
 import { it } from './support/postgres.js';
 
 it('sells the last seat to exactly one of two concurrent buyers', { timeout: 15_000 }, async ({ db }) => {
-  await db.query(await readFile(new URL('./support/booking-fixture.sql', import.meta.url), 'utf8'));
   const eventId = randomUUID();
   await db.query(`
     INSERT INTO events (id, event_code, name, venue, category, starts_at,

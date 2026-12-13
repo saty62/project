@@ -1,6 +1,7 @@
+import { market } from './modules/market/routes.js';
 import express from 'express';
 import { rateLimit } from 'express-rate-limit';
-import { register, login, member, admin } from './modules/auth/auth.controller.js';
+import { register, login, member } from './modules/auth/auth.controller.js';
 import { Problem, errors } from './shared/errors.js';
 
 export function createApp() {
@@ -18,7 +19,7 @@ export function createApp() {
   app.post('/api/auth/register', register);
   app.post('/api/auth/login', login);
   app.use(['/api/events', '/api/bookings'], member);
-  app.post('/api/events', admin);
+  app.use('/api', market);
   app.use('/api', () => {
     throw new Problem(404, 'ROUTE_NOT_FOUND', 'Unknown route.');
   });
