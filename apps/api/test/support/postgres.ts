@@ -8,12 +8,23 @@ import { test, vi } from 'vitest';
 import { disconnectDatabase } from '../../src/shared/database.js';
 
 export const it = test.extend('db', { scope: 'file' }, async ({}, { onCleanup }) => {
-  const postgres = await new PostgreSqlContainer('postgres:17-alpine')
+  // CI can provide a disposable local cluster. Give each worker a fresh database.
+  const local = process.env.TEST_POSTGRES_URL;
+  const name = 'eventverse_test_' + randomUUID().replaceAll('-', '');
+  const admin = local ? new Client({ connectionString: local }) : undefined;
+  if (local && admin) {
+    if (!['127.0.0.1', 'localhost'].includes(new URL(local).hostname)) {
+      throw new Error('Tests require local PostgreSQL');
+    }
+    await admin.connect();
+    await admin.query('CREATE DATABASE ' + name);
+  }
+  const postgres = local ? undefined : await new PostgreSqlContainer('postgres:17-alpine')
     .withDatabase('eventverse_test')
     .withPassword(randomUUID())
     .start();
 
-  const connectionString = postgres.getConnectionUri();
+  const connectionString = local ? new URL('/' + name, local).href : postgres!.getConnectionUri();
   vi.stubEnv('DATABASE_URL', connectionString);
   const db = new Client({ connectionString });
 
@@ -22,7 +33,14 @@ export const it = test.extend('db', { scope: 'file' }, async ({}, { onCleanup })
       await Promise.all([disconnectDatabase(), db.end()]);
     } finally {
       vi.unstubAllEnvs();
-      await postgres.stop();
+      await postgres?.stop();
+      if (admin) {
+        try {
+          await admin.query('DROP DATABASE ' + name + ' WITH (FORCE)');
+        } finally {
+          await admin.end();
+        }
+      }
     }
   });
 
