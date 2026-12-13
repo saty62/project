@@ -2,7 +2,7 @@
 
 [Plan and checklist](../PLAN.md) · [HTTP contract](api-contract.md)
 
-This document describes the target PostgreSQL schema. The initial user migration exists. Event and booking storage are planned. See the [event deletion policy](#event-deletion-policy) for the history retention decision.
+This document describes the target PostgreSQL schema. Both migrations are in apps/api/prisma/migrations. See the [event deletion policy](#event-deletion-policy) for the history retention decision.
 
 ## Relationships
 

@@ -1,0 +1,108 @@
+OpenAI Codex
+
+User
+[personal form link redacted]
+Submit this form
+
+OpenAI Codex
+I’ll check the form, fill in what I can verify, and flag any answers I need from you before submitting.
+
+I’ll open the link in the browser since the Google connector can’t submit forms.
+
+::browser-complete{title="Checked the Incubyte assessment form"}
+
+I found your EventVerse repository. Its README says only registration works and warns against submitting this version. I’ll fill the written answers and leave the form unsubmitted until you confirm which version to send.
+
+::browser-complete{title="Saved the Incubyte form draft"}
+
+I’ve filled and saved your [Incubyte assessment form]([personal form link redacted]), including all three written answers.
+
+**Submission is pending for two reasons.**
+
+- Your [assessment repository](https://github.com/saty62/project) says the project is incomplete.
+- Your resume still needs to be attached.
+
+Should I submit the current project with your **Resume++**, or do you have a completed project link?
+
+**Deadline — Today, 13 December, 10 PM IST.**
+
+User
+Use SDE resume
+
+OpenAI Codex
+I’ll look for your SDE resume and attach it to the saved draft. I’ll also check whether the assessment repository has been updated.
+
+::browser-complete{title="Attached and saved SDE resume"}
+
+✅ **SDE.pdf attached** and the form is saved.
+
+Your assessment repository still shows incomplete functionality. Should I submit it as it is?
+
+**Deadline — Today, 10 PM IST.**
+
+User
+Why it is showing incomplete
+
+OpenAI Codex
+I’ll check the latest GitHub code and commit history to see whether the README is out of date or the features are still missing.
+
+I checked your [GitHub repository](https://github.com/saty62/project). The actual code is incomplete, according to both the source code and the assessment audit.
+
+| Feature | Status |
+|---|---|
+| User registration | ✅ Working partially |
+| PostgreSQL database | ✅ Working |
+| Login and JWT authentication | ❌ Missing |
+| Event creation and management | ❌ Missing |
+| Event search | ❌ Missing |
+| Ticket booking | ❌ Missing |
+| Booking cancellation | ❌ Missing |
+| Admin functionality | ❌ Missing |
+| Automated tests | ❌ 7 of 9 failing |
+
+**Only 1 out of 11 required API endpoints is implemented.**
+
+Your latest GitHub commit updated documentation and the audit report without adding application functionality.
+
+If you've completed the project locally in VS Code, you may have forgotten to push your latest changes to GitHub.
+
+**I recommend completing the project before submitting.** Your deadline is today at 10 PM IST.
+
+User
+So implement the project what ever is missing and update it in GitHub and submit the form
+
+OpenAI Codex
+I’ll check the original assignment and repository instructions, then implement the missing features, run the tests, update GitHub, and verify the saved form before submitting.
+
+Your repository’s AGENTS.md requires approval after each testing and coding stage. Can I run those stages continuously for this request, keeping separate test and implementation commits?
+
+Yes, finish all stages and submit
+Pause after each stage
+
+Incubyte requests your own reflection on AI use in the public README. What would you say in one sentence about how AI helped you or what you had to check?
+
+The assignment requires 11 API routes, a working browser interface, test results, and an AI-use record. I’ve confirmed the existing code only handles registration. I’m setting up an isolated PostgreSQL instance so the tests can check actual bookings and concurrent requests.
+
+User
+Yes, finish all stages and submit
+
+OpenAI Codex
+I reproduced the seven API failures on PostgreSQL. I’ll keep separate test and implementation commits as you requested, starting with authentication and role checks.
+
+User
+Complete the assesment and submit the form
+
+OpenAI Codex
+Your project files survived the workspace restart. I’m restoring the temporary database and browser tools so I can resume testing and finish the submission.
+
+All nine authentication and access tests passed. They cover duplicate accounts, invalid credentials, tampered tokens, and role changes. I’m moving on to event search, booking, and cancellation, including what happens when two people try to buy the last seat.
+
+All 11 API tests passed against PostgreSQL. Two buyers competing for one seat produced one successful booking, simultaneous cancellations restored seats only once, and a failed booking insert left inventory unchanged. I’ll now test those flows through the browser interface.
+
+The first browser run passed registration and stopped at the missing sign-in link. I’ve added sign-in and the booking and admin dialogs. I’ll connect them to the event list and rerun the same browser test.
+
+Both browser tests passed. The longer test created and edited an event, added seats, booked it to sellout, cancelled on a 390-pixel mobile screen, and verified that the seats returned. I’m now preparing the setup instructions, screenshots, and test report.
+
+I verified the built app against a fresh database, ran the demo seed twice, and booked tickets as a regular user. I captured desktop and mobile screenshots from that run. I’ll now check the final test reports and verify what reaches GitHub.
+
+The build, TypeScript checks, lint, 12 API tests, and 2 browser tests all passed locally. GitHub accepted the implementation and CI workflow. I couldn’t run Docker here, so I’ll distinguish the locally verified setup from the Compose configuration in the README.

@@ -1,6 +1,6 @@
 # EventVerse assessment plan
 
-**Review status.** The successful API registration cycle is complete. The registration form is at Green. Event access and last-seat booking remain at Red. See the [assessment audit](docs/assessment-audit.md), [measured test results](reports/README.md), [review gates](AGENTS.md) and [event deletion policy](docs/data-model.md#event-deletion-policy).
+**Historical planning document.** The initial milestones and review conventions below are preserved for context. See [current implementation](docs/assessment-audit.md) and [latest verification](reports/README.md).
 
 | Review item | Where to look |
 |---|---|

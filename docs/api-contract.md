@@ -82,7 +82,7 @@ When a request exceeds current availability, the proposed 409 response looks lik
 
 | Status | Codes and handling |
 |---|---|
-| 400 / 415 | `MALFORMED_JSON` / `UNSUPPORTED_MEDIA_TYPE` |
+| 400 | `MALFORMED_JSON` |
 | 401 | `INVALID_CREDENTIALS` for either wrong login field. `UNAUTHENTICATED` for missing, expired or invalid bearer credentials |
 | 403 | `FORBIDDEN` for a signed-in non-admin attempting an admin action |
 | 404 | `EVENT_NOT_FOUND`, `BOOKING_NOT_FOUND` or `ROUTE_NOT_FOUND`. A foreign booking is indistinguishable from a missing one |
